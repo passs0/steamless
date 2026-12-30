@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/icon_mac.png" width="160" height="160" alt="Steamless Icon" />
-</p>
-
 <h1 align="center">Steamless</h1>
 
 <p align="center">
