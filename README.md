@@ -24,11 +24,11 @@
 
 ## Install
 
-Build from source and install to `/opt/homebrew/bin`:
+Build from source and install to `~/bin`:
 ```zsh
 git clone https://github.com/passs0/steamless.git && cd steamless
 swift build -c release --product SteamlessApp
-cp .build/release/SteamlessApp /opt/homebrew/bin/steamless
+cp .build/release/SteamlessApp ~/bin/steamless
 ```
 
 Launch the SwiftUI GUI:
