@@ -5,7 +5,7 @@
 <h1 align="center">Steamless</h1>
 
 <p align="center">
-  Native Apple Silicon macOS app and CLI for unpacking SteamStub-wrapped Windows executables so compatibility tools like DAISY can run games you own on Mac.
+  Native Apple Silicon macOS command that opens a SwiftUI GUI (plus CLI) for unpacking SteamStub-wrapped Windows executables so compatibility tools like DAISY can run games you own on Mac.
 </p>
 
 <p align="center">
@@ -24,22 +24,20 @@
 - **Prepares owned games for macOS translation tools:** Unpacks SteamStub-wrapped `.exe` and `.dll` files (Variants 1.0, 2.0, 2.1, 3.0, and 3.1, 32-bit and 64-bit) so tools like DAISY can lift and run them on Apple Silicon. You still need to own the game on Steam.
 - **Runs natively on Apple Silicon:** Written in pure Swift for macOS with no Wine, .NET, or Windows runtime dependencies.
 - **Safe non-destructive output:** Leaves the original binary untouched and writes `<filename>.unpacked.exe` alongside it.
-- **GUI and CLI included:** Drag and drop `.exe` or `.dll` files into `Steamless.app`, or automate batch unpacking with the `steamless` command-line tool.
+- **Command-launched SwiftUI GUI & CLI:** Run `steamless` to open the SwiftUI window directly without a standalone `.app`, or use the `steamless-cli` target for batch automation.
 
 ## Install
 
-Download **`steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest). The disk image includes both `Steamless.app` (drag to `/Applications`) and the `steamless` CLI binary (run directly or copy to your `PATH`, e.g. `/usr/local/bin`).
-
-Or build from source:
+Build from source and install to `/opt/homebrew/bin`:
 ```zsh
 git clone https://github.com/passs0/steamless.git && cd steamless
-./scripts/build_app.sh
+swift build -c release --product SteamlessApp
+cp .build/release/SteamlessApp /opt/homebrew/bin/steamless
 ```
 
-Launch the macOS app or run the CLI:
+Launch the SwiftUI GUI:
 ```zsh
-open dist/Steamless.app
-./dist/steamless /path/to/game.exe
+steamless
 ```
 
 Run the test suite:

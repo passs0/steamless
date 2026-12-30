@@ -259,12 +259,20 @@ struct ContentView: View {
     }
 }
 
+final class SteamlessAppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.accessory)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        true
+    }
+}
+
 @main
 struct SteamlessMacApp: App {
-    init() {
-        NSApplication.shared.setActivationPolicy(.regular)
-        NSApplication.shared.activate(ignoringOtherApps: true)
-    }
+    @NSApplicationDelegateAdaptor(SteamlessAppDelegate.self) var appDelegate
 
     var body: some Scene {
         WindowGroup("Steamless") {
